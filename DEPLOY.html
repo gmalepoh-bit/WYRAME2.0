@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Déployer WYRAME en ligne</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            border: 2px solid #e0e6ed;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #2563eb;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .option-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .option h3 {
+            color: #0f1724;
+            margin-bottom: 0.75rem;
+        }
+
+        .option p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .steps {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .steps h2 {
+            color: #0f1724;
+            margin-bottom: 1.5rem;
+        }
+
+        .step {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #2563eb;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #0f1724;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .checklist {
+            background: #f0f4f8;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .checklist h3 {
+            color: #0f1724;
+            margin-bottom: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: #666;
+        }
+
+        .checklist-item::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .alert {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 2rem;
+        }
+
+        .alert-title {
+            color: #92400e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-text {
+            color: #b45309;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 Déployer WYRAME en ligne</h1>
+        <p class="subtitle">Choisissez votre plateforme préférée pour mettre votre site en production</p>
+
+        <div class="options">
+            <div class="option">
+                <div class="option-icon">⚡</div>
+                <h3>Netlify</h3>
+                <p>La plus facile et rapide. Déploiement automatique depuis Git.</p>
+                <a href="https://netlify.com" class="btn" target="_blank">Aller à Netlify</a>
+            </div>
+
+            <div class="option">
+                <div class="option-icon">▲</div>
+                <h3>Vercel</h3>
+                <p>Excellent pour les sites statiques. Déploiement en secondes.</p>
+                <a href="https://vercel.com" class="btn" target="_blank">Aller à Vercel</a>
+            </div>
+
+            <div class="option">
+                <div class="option-icon">🐙</div>
+                <h3>GitHub Pages</h3>
+                <p>Gratuit et intégré à GitHub. Parfait pour les projets publics.</p>
+                <a href="https://pages.github.com" class="btn" target="_blank">Aller à GitHub Pages</a>
+            </div>
+
+            <div class="option">
+                <div class="option-icon">🌐</div>
+                <h3>Hébergement FTP</h3>
+                <p>Hébergement classique. Uploader les fichiers via FTP.</p>
+                <a href="#ftp-guide" class="btn">Guide FTP</a>
+            </div>
+        </div>
+
+        <div class="steps">
+            <h2>📋 Étapes de déploiement rapide (Netlify)</h2>
+
+            <div class="step" data-step="1">
+                <div class="step-title">Créer un compte Netlify</div>
+                <div class="step-desc">Visitez netlify.com et inscrivez-vous avec GitHub, GitLab ou votre email.</div>
+            </div>
+
+            <div class="step" data-step="2">
+                <div class="step-title">Connecter votre repo Git</div>
+                <div class="step-desc">Sélectionnez "New site from Git" et connectez votre repo GitHub contenant WYRAME.
+                </div>
+            </div>
+
+            <div class="step" data-step="3">
+                <div class="step-title">Configurer les paramètres</div>
+                <div class="step-desc">
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                        <li>Branch: main (ou master)</li>
+                        <li>Build command: (laisser vide pour site statique)</li>
+                        <li>Publish directory: . (racine du projet)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step" data-step="4">
+                <div class="step-title">Déployer</div>
+                <div class="step-desc">Cliquer sur "Deploy site". Netlify construit et publie votre site
+                    automatiquement.</div>
+            </div>
+
+            <div class="step" data-step="5">
+                <div class="step-title">Ajouter un domaine personnalisé</div>
+                <div class="step-desc">
+                    Dans les paramètres de Netlify, aller à "Domain management" pour ajouter un nom de domaine
+                    personnalisé.
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>✓ Avant de déployer</h3>
+                <div class="checklist-item">Vérifier tous les liens internes (href)</div>
+                <div class="checklist-item">Tester sur mobile et desktop</div>
+                <div class="checklist-item">Vérifier que les images (dr.png, ft.jpg) sont présentes</div>
+                <div class="checklist-item">Mettre à jour les emails de contact</div>
+                <div class="checklist-item">Ajouter les vrais liens réseaux sociaux</div>
+                <div class="checklist-item">Vérifier que style.fixed.css et script.js sont accessibles</div>
+            </div>
+        </div>
+
+        <div id="ftp-guide" class="steps">
+            <h2>📁 Guide FTP (Hébergement classique)</h2>
+
+            <div class="step" data-step="1">
+                <div class="step-title">Obtenir un hébergement web</div>
+                <div class="step-desc">Souscrire à un service d'hébergement (Hostinger, OVH, Bluehost, etc.)</div>
+            </div>
+
+            <div class="step" data-step="2">
+                <div class="step-title">Télécharger un client FTP</div>
+                <div class="step-desc">Installer FileZilla, WinSCP ou Cyberduck pour accéder au serveur.</div>
+            </div>
+
+            <div class="step" data-step="3">
+                <div class="step-title">Uploader les fichiers</div>
+                <div class="step-desc">
+                    Copier ces fichiers dans le dossier public_html ou www :
+                    <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                        <li>index.html</li>
+                        <li>auth.html</li>
+                        <li>style.fixed.css</li>
+                        <li>script.js</li>
+                        <li>dr.png, ft.jpg, noura.png (et autres images)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step" data-step="4">
+                <div class="step-title">Vérifier les droits d'accès</div>
+                <div class="step-desc">S'assurer que les fichiers .html et .css ont les permissions de lecture (644).
+                </div>
+            </div>
+
+            <div class="step" data-step="5">
+                <div class="step-title">Tester en ligne</div>
+                <div class="step-desc">Ouvrir votre domaine dans le navigateur et vérifier que tout fonctionne.</div>
+            </div>
+        </div>
+
+        <div class="alert">
+            <div class="alert-title">💡 Conseil</div>
+            <div class="alert-text">
+                Netlify est recommandé pour commencer. C'est gratuit, facile à mettre en place, et offre une excellente
+                performance avec CDN global.
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="index.html" class="btn" style="font-size: 1rem; padding: 0.75rem 1.5rem;">← Retour à l'accueil</a>
+        </div>
+    </div>
+</body>
+
+</html>
